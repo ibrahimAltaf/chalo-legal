@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Delete Data · CHALO</title>
+  <meta name="description" content="Request deletion of specific CHALO personal data without deleting your entire account. Google Play data-deletion resource for CHALO." />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #09090f; color: #a1a1aa; line-height: 1.7; }
+    a { color: #8b5cf6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header { position: sticky; top: 0; backdrop-filter: blur(10px); background: rgba(12,12,22,.9); border-bottom: 1px solid rgba(255,255,255,.07); }
+    .nav { max-width: 720px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .brand { letter-spacing: .18em; font-weight: 700; color: #8b5cf6; }
+    .nav a { margin-left: 14px; font-size: 14px; color: #a1a1aa; }
+    main { max-width: 720px; margin: 0 auto; padding: 40px 20px 80px; }
+    .eyebrow { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #f5c542; }
+    h1 { color: #f4f4f5; font-size: clamp(28px, 5vw, 40px); margin: 8px 0 6px; letter-spacing: -.02em; }
+    .updated { font-size: 14px; margin-bottom: 28px; }
+    h2 { color: #f4f4f5; font-size: 20px; margin: 28px 0 10px; }
+    ol, ul { padding-left: 20px; }
+    li { margin: 8px 0; }
+    strong, code { color: #f4f4f5; }
+    .card { background: #12121c; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 20px; margin-top: 20px; }
+    .callout { background: rgba(139,92,246,.1); border: 1px solid rgba(139,92,246,.35); border-radius: 14px; padding: 14px 16px; margin: 18px 0; color: #e4e4e7; }
+    label { display: block; font-size: 13px; color: #f4f4f5; margin: 14px 0 6px; }
+    input, textarea, select { width: 100%; background: #0c0c14; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; color: #f4f4f5; padding: 12px 14px; font: inherit; }
+    textarea { min-height: 100px; resize: vertical; }
+    .checks { display: grid; gap: 10px; margin-top: 8px; }
+    .check { display: flex; gap: 10px; align-items: flex-start; }
+    .check input { width: auto; margin-top: 4px; }
+    button { margin-top: 18px; width: 100%; border: 0; border-radius: 14px; padding: 14px 16px; font-weight: 700; font-size: 15px; color: white; background: linear-gradient(135deg, #ff2d8a, #8b1fe8); cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    .msg { margin-top: 14px; padding: 12px 14px; border-radius: 12px; display: none; }
+    .msg.ok { display: block; background: rgba(61,220,151,.12); color: #3ddc97; border: 1px solid rgba(61,220,151,.3); }
+    .msg.err { display: block; background: rgba(255,107,122,.12); color: #ff6b7a; border: 1px solid rgba(255,107,122,.3); }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.07); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="../">CHALO</a>
+      <div>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="../delete-account/">Delete account</a>
+        <a href="../delete-data/">Delete data</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <p class="eyebrow">CHALO · Google Play</p>
+    <h1>Delete your CHALO data (keep account)</h1>
+    <p class="updated">Data-deletion resource for the <strong>CHALO</strong> Android app · Last updated: October 31, 2026</p>
+
+    <div class="callout">
+      This page is for users of <strong>CHALO</strong> (Android package <code>com.mycompany.newchalo</code>).
+      Use it to request deletion of some or all personal data <strong>without</strong> closing your entire account.
+      To permanently close your account instead, use
+      <a href="../delete-account/">Delete account</a>.
+    </div>
+
+    <h2>How to request data deletion</h2>
+    <ol>
+      <li>Choose which data categories you want removed (form below).</li>
+      <li>Provide the Google email you use to sign in to <strong>CHALO</strong> (and CHALO ID if you know it).</li>
+      <li>Submit the form, or email
+        <a href="mailto:privacy@chalo.app?subject=CHALO%20data%20deletion%20request">privacy@chalo.app</a>
+        with the same details.</li>
+      <li>We verify ownership and process verified requests within <strong>30 days</strong>.</li>
+    </ol>
+
+    <p>You can also clear or edit some data yourself in the app:</p>
+    <ul>
+      <li><strong>Me → Edit profile</strong> — change or clear nickname, bio, avatar</li>
+      <li><strong>Settings → Privacy</strong> — privacy controls where available</li>
+      <li>Device settings — revoke microphone, camera, location, or notification permissions</li>
+    </ul>
+
+    <div class="card">
+      <form id="dataForm">
+        <label for="email">Account email (Google Sign-In email)</label>
+        <input id="email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required />
+
+        <label for="numericUid">CHALO ID (optional)</label>
+        <input id="numericUid" name="numericUid" inputmode="numeric" placeholder="e.g. 90524616" />
+
+        <label>Data you want deleted</label>
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="cats" value="profile" /> Profile extras (bio, avatar) — keep nickname/login</label>
+          <label class="check"><input type="checkbox" name="cats" value="moments" /> Moments / posts I created</label>
+          <label class="check"><input type="checkbox" name="cats" value="messages" /> Private chat history associated with my account</label>
+          <label class="check"><input type="checkbox" name="cats" value="location" /> Stored location / “nearby” data</label>
+          <label class="check"><input type="checkbox" name="cats" value="notifications" /> Push notification tokens</label>
+          <label class="check"><input type="checkbox" name="cats" value="other" /> Other (describe below)</label>
+        </div>
+
+        <label for="details">Details (optional)</label>
+        <textarea id="details" name="details" placeholder="Describe anything else you want removed"></textarea>
+
+        <button type="submit" id="submitBtn">Request data deletion</button>
+        <div id="msg" class="msg" role="status"></div>
+      </form>
+      <p style="margin-top:16px;font-size:13px">
+        Or email
+        <a href="mailto:privacy@chalo.app?subject=CHALO%20data%20deletion%20request">privacy@chalo.app</a>.
+      </p>
+    </div>
+
+    <h2>Data we can delete while keeping your account</h2>
+    <ul>
+      <li>Profile extras (bio, avatar), moments/posts, follows you initiated</li>
+      <li>Stored approximate location used for distance features</li>
+      <li>Push tokens and some notification history</li>
+      <li>Chat history tied to your account (subject to technical limits of recipient copies)</li>
+    </ul>
+
+    <h2>Data we typically keep with an active account</h2>
+    <ul>
+      <li>Core account identifiers needed to sign you in (email / Firebase UID / CHALO ID)</li>
+      <li>Wallet transaction history required for fraud prevention, refunds, or legal compliance</li>
+      <li>Security and abuse logs for a limited period</li>
+      <li>Messages already delivered to other users (their inbox copy)</li>
+    </ul>
+
+    <h2>Retention after a data-deletion request</h2>
+    <ul>
+      <li>Requested personal data is removed or anonymized within <strong>30 days</strong> after we verify the request</li>
+      <li>Backups may retain residual copies for up to <strong>30 additional days</strong>, then are overwritten</li>
+      <li>Records we must keep by law (e.g. certain payment records) are retained only as long as required</li>
+    </ul>
+
+    <footer>
+      Developer / app: <strong>CHALO</strong> ·
+      <a href="../delete-account/">Delete account</a> ·
+      <a href="../privacy/">Privacy Policy</a> ·
+      Contact: <a href="mailto:privacy@chalo.app">privacy@chalo.app</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var form = document.getElementById('dataForm');
+      var msg = document.getElementById('msg');
+      var btn = document.getElementById('submitBtn');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('email').value.trim();
+        var numericUid = document.getElementById('numericUid').value.trim();
+        var details = document.getElementById('details').value.trim();
+        var cats = Array.prototype.slice.call(form.querySelectorAll('input[name="cats"]:checked')).map(function (el) { return el.value; });
+        if (!email) {
+          msg.className = 'msg err';
+          msg.textContent = 'Enter the Google email used for CHALO.';
+          return;
+        }
+        if (!cats.length && !details) {
+          msg.className = 'msg err';
+          msg.textContent = 'Select at least one data category or describe what to delete.';
+          return;
+        }
+        var subject = encodeURIComponent('CHALO data deletion request');
+        var body = encodeURIComponent(
+          'Please delete the following data from my CHALO account (keep the account open).\n\n' +
+          'Email: ' + email + '\n' +
+          'CHALO ID: ' + (numericUid || '-') + '\n' +
+          'Categories: ' + (cats.join(', ') || '-') + '\n' +
+          'Details: ' + (details || '-') + '\n'
+        );
+        msg.className = 'msg ok';
+        msg.innerHTML = 'Opening email to privacy@chalo.app… If nothing opens, write to <a href="mailto:privacy@chalo.app?subject=' + subject + '&body=' + body + '">privacy@chalo.app</a>.';
+        window.location.href = 'mailto:privacy@chalo.app?subject=' + subject + '&body=' + body;
+      });
+    })();
+  </script>
+</body>
+</html>

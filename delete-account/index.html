@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Delete Account · CHALO</title>
-  <meta name="description" content="Request permanent deletion of your CHALO account and associated data (Google Play requirement)." />
+  <meta name="description" content="Request permanent deletion of your CHALO account and associated data. Google Play account-deletion resource for the CHALO app." />
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
@@ -20,10 +20,11 @@
     h1 { color: #f4f4f5; font-size: clamp(28px, 5vw, 40px); margin: 8px 0 6px; letter-spacing: -.02em; }
     .updated { font-size: 14px; margin-bottom: 28px; }
     h2 { color: #f4f4f5; font-size: 20px; margin: 28px 0 10px; }
-    ul { padding-left: 20px; }
+    ol, ul { padding-left: 20px; }
     li { margin: 8px 0; }
-    strong { color: #f4f4f5; }
+    strong, code { color: #f4f4f5; }
     .card { background: #12121c; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 20px; margin-top: 20px; }
+    .callout { background: rgba(139,92,246,.1); border: 1px solid rgba(139,92,246,.35); border-radius: 14px; padding: 14px 16px; margin: 18px 0; color: #e4e4e7; }
     label { display: block; font-size: 13px; color: #f4f4f5; margin: 14px 0 6px; }
     input, textarea { width: 100%; background: #0c0c14; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; color: #f4f4f5; padding: 12px 14px; font: inherit; }
     textarea { min-height: 90px; resize: vertical; }
@@ -44,79 +45,92 @@
       <div>
         <a href="../privacy/">Privacy</a>
         <a href="../terms/">Terms</a>
-        <a href="../delete-account/">Delete</a>
+        <a href="../delete-account/">Delete account</a>
+        <a href="../delete-data/">Delete data</a>
       </div>
     </div>
   </header>
   <main>
-    <p class="eyebrow">Account</p>
+    <p class="eyebrow">CHALO · Google Play</p>
     <h1>Delete your CHALO account</h1>
-    <p class="updated">Google Play account-deletion resource · Last updated: October 1, 2026</p>
+    <p class="updated">Account-deletion resource for the <strong>CHALO</strong> Android app · Last updated: October 31, 2026</p>
 
-    <p>You can permanently delete your CHALO account and associated personal data. This cannot be undone.</p>
+    <div class="callout">
+      This page is for users of <strong>CHALO</strong> (Android package <code>com.mycompany.newchalo</code>).
+      Use it to permanently delete your CHALO account and associated personal data.
+    </div>
 
-    <h2>Option 1 — In the app (fastest)</h2>
+    <p>Account deletion is permanent and cannot be undone. After we process your request, you will need to sign up again to use CHALO.</p>
+
+    <h2>How to request account deletion</h2>
+
+    <h2 style="font-size:17px;margin-top:18px">Option 1 — In the CHALO app (recommended)</h2>
     <ol>
-      <li>Open <strong>CHALO</strong></li>
-      <li>Go to <strong>Me → Settings → Delete account</strong></li>
-      <li>Confirm deletion</li>
+      <li>Open the <strong>CHALO</strong> app on your phone.</li>
+      <li>Tap <strong>Me</strong> (profile tab) → <strong>Settings</strong>.</li>
+      <li>Tap <strong>Delete account</strong>.</li>
+      <li>Read the warning and confirm deletion.</li>
     </ol>
-    <p>Your profile is disabled immediately. Residual backups may be purged within <strong>30 days</strong>.</p>
+    <p>Your account is disabled immediately. Remaining copies in backups are purged within <strong>30 days</strong>.</p>
 
-    <h2>Option 2 — Web request</h2>
-    <p>If you cannot open the app, submit the form below. We process verified requests within <strong>30 days</strong>.</p>
+    <h2 style="font-size:17px;margin-top:18px">Option 2 — Request by web form or email</h2>
+    <p>If you cannot open the app, submit the form below or email
+      <a href="mailto:privacy@chalo.app?subject=CHALO%20account%20deletion%20request">privacy@chalo.app</a>.
+      We process verified requests within <strong>30 days</strong> of confirmation.
+    </p>
 
     <div class="card">
       <form id="deleteForm">
-        <label for="email">Account email</label>
+        <label for="email">Account email (Google Sign-In email)</label>
         <input id="email" name="email" type="email" placeholder="you@email.com" autocomplete="email" />
 
         <label for="numericUid">CHALO ID (optional)</label>
         <input id="numericUid" name="numericUid" inputmode="numeric" placeholder="e.g. 90524616" />
 
         <label for="reason">Reason (optional)</label>
-        <textarea id="reason" name="reason" placeholder="Optional note for support"></textarea>
+        <textarea id="reason" name="reason" placeholder="Optional note for CHALO support"></textarea>
 
         <div class="row">
           <input id="confirm" name="confirm" type="checkbox" required />
-          <label for="confirm" style="margin:0">I understand this permanently deletes my account, profile, wallet balance, and VIP status.</label>
+          <label for="confirm" style="margin:0">I understand this permanently deletes my CHALO account, profile, wallet balance, and VIP status.</label>
         </div>
 
         <button type="submit" id="submitBtn">Request account deletion</button>
         <div id="msg" class="msg" role="status"></div>
       </form>
       <p style="margin-top:16px;font-size:13px">
-        Or email
-        <a href="mailto:privacy@chalo.app?subject=Account%20deletion%20request">privacy@chalo.app</a>
-        with your email / CHALO ID.
+        Prefer email?
+        <a href="mailto:privacy@chalo.app?subject=CHALO%20account%20deletion%20request">privacy@chalo.app</a>
+        — include your Google account email and CHALO ID if you know it.
       </p>
     </div>
 
-    <h2>What we delete</h2>
+    <h2>Data that is deleted</h2>
     <ul>
-      <li>Profile (nickname, avatar, bio) and discovery presence</li>
-      <li>Login session / device binding for that account</li>
-      <li>Follows, moments, and in-app social links where tied to the account</li>
-      <li>Wallet balance and VIP status (forfeited; not recoverable)</li>
+      <li>Account profile: nickname, avatar, bio, gender, and account identifiers</li>
+      <li>Login sessions and device binding for that account</li>
+      <li>Follows, moments/posts, saved social links tied to the account</li>
+      <li>Push notification tokens for that account</li>
+      <li>Wallet coin balance and VIP / noble status (forfeited; not recoverable)</li>
     </ul>
 
-    <h2>What we may keep briefly</h2>
+    <h2>Data that may be kept (limited retention)</h2>
     <ul>
-      <li>Security / fraud logs and transaction records required by law (limited retention)</li>
-      <li>Content you sent to other users may remain visible to them (e.g. chat copies)</li>
+      <li><strong>Up to 30 days:</strong> encrypted backups and operational logs while deletion completes</li>
+      <li><strong>Longer only if required by law:</strong> payment/transaction records for tax, fraud, or dispute purposes</li>
+      <li><strong>May remain with other users:</strong> messages or content you previously sent them (their copy of the conversation)</li>
+      <li>Aggregated analytics that cannot identify you</li>
     </ul>
 
-    <h2>API (developers / automation)</h2>
-    <p>
-      Authenticated in-app deletion: <code style="color:#f4f4f5">DELETE /v1/auth/account</code><br />
-      Public web request: <code style="color:#f4f4f5">POST /v1/auth/delete-request</code>
-      with JSON <code style="color:#f4f4f5">{ email, numericUid?, reason?, confirm: true }</code>
-    </p>
+    <h2>Want to delete some data but keep your account?</h2>
+    <p>See <a href="../delete-data/">Delete data without deleting your account</a>.</p>
 
     <footer>
-      Related:
+      Developer / app: <strong>CHALO</strong> ·
       <a href="../privacy/">Privacy Policy</a> ·
-      <a href="../terms/">Terms</a>
+      <a href="../terms/">Terms</a> ·
+      Contact: <a href="mailto:privacy@chalo.app">privacy@chalo.app</a> /
+      <a href="mailto:support@chalo.app">support@chalo.app</a>
     </footer>
   </main>
   <script>
@@ -124,7 +138,7 @@
       var form = document.getElementById('deleteForm');
       var msg = document.getElementById('msg');
       var btn = document.getElementById('submitBtn');
-      var API = (window.CHALO_API_URL || 'https://api.chalo.app/v1').replace(/\/$/, '');
+      var API = (window.CHALO_API_URL || 'https://chalo-api.191-215-35-197.sslip.io/v1').replace(/\/$/, '');
 
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
@@ -157,19 +171,18 @@
           }
           var data = json.data || json;
           msg.className = 'msg ok';
-          msg.textContent = data.message || 'Deletion request submitted.';
+          msg.textContent = data.message || 'Deletion request submitted. We will process it within 30 days.';
           form.reset();
         } catch (err) {
-          // Fallback when API is unreachable — still a valid Play Store request path via email.
-          var subject = encodeURIComponent('Account deletion request');
+          var subject = encodeURIComponent('CHALO account deletion request');
           var body = encodeURIComponent(
             'Please delete my CHALO account.\n\nEmail: ' + (email || '-') +
             '\nCHALO ID: ' + (numericUid || '-') +
             '\nReason: ' + (reason || '-') +
-            '\n\nI confirm permanent deletion.'
+            '\n\nI confirm permanent deletion of my CHALO account and associated data.'
           );
           msg.className = 'msg err';
-          msg.innerHTML = 'Could not reach the API. <a href="mailto:privacy@chalo.app?subject=' + subject + '&body=' + body + '">Email privacy@chalo.app instead</a>.';
+          msg.innerHTML = 'Could not reach the API right now. Opening email to <a href="mailto:privacy@chalo.app?subject=' + subject + '&body=' + body + '">privacy@chalo.app</a>…';
           window.location.href = 'mailto:privacy@chalo.app?subject=' + subject + '&body=' + body;
         } finally {
           btn.disabled = false;
